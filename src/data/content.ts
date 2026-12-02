@@ -3,6 +3,10 @@ import type { Category, Localized } from './projects';
 export const EMAIL = 'serignolli.software@hotmail.com';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/gabriel-moreno-serignolli/';
 export const GITHUB_URL = 'https://github.com/Serignolli';
+/** Número só com dígitos, com DDI, para o link do wa.me. */
+export const WHATSAPP_NUMBER = '5511948764857';
+export const WHATSAPP_DISPLAY = '(11) 94876-4857';
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 /*
  * Não existe seção de apoio aqui: o pedido de apoio mora dentro de cada projeto, no
@@ -250,7 +254,17 @@ export const content = {
     copy: { pt: 'copiar', en: 'copy' },
     copied: { pt: 'copiado', en: 'copied' },
     copyLabel: { pt: 'Copiar endereço de e-mail', en: 'Copy email address' },
-    linkedin: { pt: 'Também estou no LinkedIn', en: "I'm also on LinkedIn" },
-    github: { pt: 'e no GitHub', en: 'and on GitHub' },
+    lead: {
+      pt: 'Escolha o canal mais prático pra você. Pelo WhatsApp a resposta costuma ser mais rápida.',
+      en: 'Pick whichever channel suits you. WhatsApp usually gets the fastest reply.',
+    },
+    whatsapp: { pt: 'WhatsApp', en: 'WhatsApp' },
+    whatsappHint: { pt: 'Resposta mais rápida', en: 'Fastest reply' },
+    email: { pt: 'E-mail', en: 'Email' },
+    emailHint: { pt: 'Para propostas e detalhes', en: 'For proposals and details' },
+    linkedin: { pt: 'LinkedIn', en: 'LinkedIn' },
+    linkedinHint: { pt: 'Trajetória profissional', en: 'Professional background' },
+    github: { pt: 'GitHub', en: 'GitHub' },
+    githubHint: { pt: 'Código dos projetos', en: 'Project source code' },
   },
 } as const;

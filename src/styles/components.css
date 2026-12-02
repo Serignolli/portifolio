@@ -863,22 +863,110 @@ a.card:hover {
 
 /* ---------- Contato ---------- */
 
-.contact__row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+.contact__lead {
+  max-width: 52ch;
+  color: var(--text-muted);
 }
 
-.contact__email {
-  font-size: 1.125rem;
+.contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* O link do valor se estica sobre o cartão inteiro (::after); o botão de copiar
+   fica por cima dele com z-index, então os dois funcionam sem aninhar interativos. */
+.contact__card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.contact__card:hover,
+.contact__card:focus-within {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.contact__card--primary {
+  background: linear-gradient(135deg, var(--accent-soft), var(--blue-glow)), var(--surface);
+  border-color: var(--border-soft);
+}
+
+.contact__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--accent-text);
+}
+
+.contact__card--primary .contact__icon {
+  background: var(--accent);
+  color: var(--text);
+}
+
+.contact__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.contact__label,
+.contact__hint {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.contact__label {
   font-weight: 600;
-  word-break: break-all;
+}
+
+.contact__value {
+  color: var(--text);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+.contact__value::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.contact__value:focus-visible {
+  outline: none;
+}
+
+.contact__card:has(.contact__value:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .contact__copy {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  margin-left: auto;
   padding: 0.4rem 0.85rem;
-  background: var(--surface);
+  background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   color: var(--text-muted);
@@ -893,8 +981,17 @@ a.card:hover {
   color: var(--text);
 }
 
-.contact__linkedin {
-  font-size: 0.9375rem;
+@media (min-width: 720px) {
+  .contact__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__card:hover,
+  .contact__card:focus-within {
+    transform: none;
+  }
 }
 
 /* ---------- Rodapé ---------- */
